@@ -46,8 +46,11 @@ select ok(
 -- Visitantes anónimos
 set local role anon;
 
+-- Acotado a las fixtures: la DB local puede tener salas del seed (dev-*).
 select results_eq(
-  $$select slug from public.rooms order by slug$$,
+  $$select slug from public.rooms
+    where slug in ('brindis-abierto', 'brindis-bloqueado')
+    order by slug$$,
   array['brindis-abierto', 'brindis-bloqueado'],
   'anon puede leer las salas públicas');
 

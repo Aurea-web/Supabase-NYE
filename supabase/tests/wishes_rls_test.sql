@@ -45,8 +45,14 @@ select throws_ok(
 -- Visitantes anónimos antes del desbloqueo
 set local role anon;
 
+-- Acotado a las salas fixture: la DB local puede tener deseos del seed.
 select results_eq(
-  $$select content from public.wishes order by content$$,
+  $$select content from public.wishes
+    where room_id in (
+      '11111111-1111-1111-1111-111111111111',
+      '22222222-2222-2222-2222-222222222222'
+    )
+    order by content$$,
   array['Deseo antiguo', 'Deseo reciente'],
   'anon solo ve deseos desbloqueados y no ocultos');
 
